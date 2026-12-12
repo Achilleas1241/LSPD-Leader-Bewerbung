@@ -1,0 +1,2253 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Persönliche Vorstellung und Organisationskonzept für das Los Santos Police Department.">
+  <title>LSPD | Isaiah Winchester</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Allura&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Zusätzliche individuelle Gestaltung -->
+  <style>
+    :root {
+      --lspd-blue: #79b9ed;
+      --lspd-light: #c5e5ff;
+      --lspd-dark: #071321;
+      --lspd-panel: #0c1c2d;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(42,91,135,.10), transparent 35%),
+        radial-gradient(ellipse at 90% 45%, rgba(35,83,125,.07), transparent 35%),
+        #071321;
+    }
+
+    /* LOADING SCREEN */
+    .page-loader {
+      background:
+        radial-gradient(ellipse at center, rgba(28,74,112,.35), transparent 48%),
+        linear-gradient(135deg, #030a12, #081a2b 55%, #030a12);
+      overflow: hidden;
+    }
+
+    .page-loader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .13;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140,190,230,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140,190,230,.12) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+    }
+
+    .page-loader::after {
+      content: "";
+      position: absolute;
+      left: -20%;
+      right: -20%;
+      height: 1px;
+      top: 0;
+      background: linear-gradient(90deg, transparent, #8bcaff, transparent);
+      box-shadow: 0 0 18px rgba(121,185,237,.8);
+      animation: loaderScan 4s linear infinite;
+      opacity: .5;
+    }
+
+    @keyframes loaderScan {
+      from { transform: translateY(0); }
+      to { transform: translateY(100vh); }
+    }
+
+    .loader-content {
+      position: relative;
+      z-index: 2;
+      width: min(440px, 90vw);
+      padding: 45px 35px;
+      background: rgba(5,17,29,.68);
+      border: 1px solid rgba(135,190,235,.2);
+      box-shadow: 0 25px 100px rgba(0,0,0,.4);
+      backdrop-filter: blur(15px);
+    }
+
+    .loader-emblem {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 30px;
+      border: 1px solid rgba(145,204,248,.45);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 45px rgba(75,150,210,.17);
+    }
+
+    .loader-emblem::before,
+    .loader-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 1px solid rgba(145,204,248,.2);
+      border-radius: 50%;
+      animation: emblemRotate 12s linear infinite;
+    }
+
+    .loader-emblem::after {
+      inset: -17px;
+      border-style: dashed;
+      opacity: .55;
+      animation-direction: reverse;
+      animation-duration: 22s;
+    }
+
+    .loader-emblem img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+
+    @keyframes emblemRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-kicker {
+      display: block;
+      color: #8cbce4;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    .loader-content h1 {
+      margin: 12px 0;
+      color: #eff8ff;
+      font: 800 clamp(26px, 5vw, 37px) "Barlow Condensed", sans-serif;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .loader-divider {
+      width: 55px;
+      height: 2px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, #8bcaff, transparent);
+    }
+
+    .loader-content p {
+      color: #9db4ca;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .loader-status-extra {
+      display: block;
+      margin-top: 7px;
+      color: #5f85a8;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .loader-track {
+      height: 3px;
+      margin-top: 27px;
+      overflow: hidden;
+      background: rgba(130,180,220,.13);
+    }
+
+    .loader-track span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #397eb5, #b4e0ff);
+      box-shadow: 0 0 15px #70b8f1;
+      transition: width .2s ease;
+    }
+
+    .loader-bottom {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: #7594b0;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .loader-bottom strong {
+      color: #c4e5ff;
+    }
+
+    /* SECTION HEADINGS */
+    .section-heading {
+      margin-bottom: 42px;
+    }
+
+    .section-index {
+      color: var(--lspd-blue);
+      letter-spacing: 2.5px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      letter-spacing: .5px;
+    }
+
+    .section-heading > p {
+      max-width: 430px;
+      line-height: 1.8;
+    }
+
+    /* HERO */
+    .hero {
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "LSPD";
+      position: absolute;
+      z-index: -1;
+      right: 7%;
+      top: 22%;
+      color: rgba(190,220,245,.045);
+      font: 800 clamp(100px, 22vw, 300px) "Barlow Condensed", sans-serif;
+      letter-spacing: -10px;
+      pointer-events: none;
+    }
+
+    .hero-overline {
+      color: #9cc9ee;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 {
+      line-height: .9;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: #8ec7f5;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-meta span {
+      padding: 10px 13px;
+      background: rgba(7,22,37,.62);
+      border: 1px solid rgba(150,195,230,.16);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .hero-meta b {
+      display: block;
+      margin-top: 5px;
+      color: #d7edff;
+      font-size: 11px;
+    }
+
+    /* PROFIL */
+    .profile-photo-wrap {
+      position: relative;
+    }
+
+    .profile-photo-wrap::after {
+      content: "PERSONNEL FILE · 303351";
+      position: absolute;
+      left: 18px;
+      bottom: 45px;
+      color: #d4eaff;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .profile-info {
+      position: relative;
+    }
+
+    .profile-info h3 {
+      font: 700 42px "Barlow Condensed", sans-serif;
+    }
+
+    .info-grid > div {
+      position: relative;
+      border-left: 2px solid rgba(121,185,237,.4);
+      padding-left: 13px;
+    }
+
+    /* STORY TIMELINE */
+    .story-panel {
+      position: relative;
+      padding: 30px 35px;
+      background: linear-gradient(140deg, rgba(16,39,61,.96), rgba(7,20,33,.98));
+      border: 1px solid rgba(125,180,225,.16);
+      overflow: hidden;
+    }
+
+    .story-panel::before {
+      content: "PERSONAL HISTORY";
+      position: absolute;
+      right: 25px;
+      top: 25px;
+      color: rgba(170,210,245,.12);
+      font: 700 11px "Barlow Condensed", sans-serif;
+      letter-spacing: 3px;
+    }
+
+    .story-mark {
+      color: rgba(125,190,240,.3);
+      font: 100px Georgia, serif;
+      line-height: .7;
+    }
+
+    .story-chapter {
+      display: grid;
+      grid-template-columns: 72px minmax(0,1fr);
+      gap: 20px;
+      padding: 27px 0;
+      border-bottom: 1px solid rgba(145,190,225,.12);
+    }
+
+    .story-chapter:last-child {
+      border-bottom: 0;
+    }
+
+    .story-chapter-number {
+      color: #72b4ec;
+      font: 800 38px "Barlow Condensed", sans-serif;
+    }
+
+    .story-chapter h3 {
+      margin: 0 0 5px;
+      color: #d8edff;
+      font: 700 24px "Barlow Condensed", sans-serif;
+    }
+
+    .story-chapter h4 {
+      margin: 0 0 14px;
+      color: #83b9e5;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .story-chapter p {
+      margin: 0 0 12px;
+      color: #aabed0;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .story-chapter p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* KARRIERE */
+    .timeline-item {
+      padding-bottom: 38px;
+    }
+
+    .timeline-item.current h3 {
+      color: #9bd0fa;
+    }
+
+    .timeline-date {
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    /* UNTERSCHIEDLICHE SEKTIONEN */
+    .leadership-section {
+      background: linear-gradient(180deg, rgba(16,38,58,.65), transparent);
+    }
+
+    .concept-section {
+      background:
+        radial-gradient(ellipse at 90% 15%, rgba(53,105,151,.1), transparent 38%);
+    }
+
+    .organization-section {
+      background: linear-gradient(180deg, rgba(8,24,39,.7), rgba(5,15,25,.35));
+    }
+
+    .ranks-section {
+      background:
+        radial-gradient(ellipse at 10% 30%, rgba(44,100,148,.1), transparent 40%);
+    }
+
+    .departments-section {
+      background: linear-gradient(180deg, rgba(17,37,55,.52), transparent);
+    }
+
+    .training-section {
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(48,96,140,.08), transparent 40%);
+    }
+
+    /* KONZEPT */
+    .concept-banner {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-banner::after {
+      content: "11+";
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(160,205,240,.09);
+      font: 800 100px "Barlow Condensed", sans-serif;
+    }
+
+    .concept-card {
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(121,185,237,.45);
+    }
+
+    /* ORGANISATION */
+    .organization-note {
+      border-left: 3px solid #78b9ed;
+    }
+
+    .organization-card {
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .organization-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(121,185,237,.45);
+    }
+
+    /* RANGSYSTEM */
+    .rank-toolbar {
+      gap: 18px;
+    }
+
+    .rank-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .rank-tab {
+      transition: all .2s ease;
+    }
+
+    .rank-tab.active {
+      background: #24577f;
+      border-color: #75b8ec;
+      color: #fff;
+    }
+
+    .rank-search {
+      min-width: 220px;
+    }
+
+    .rank-category-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 30px 0 15px;
+      color: #b7d8f4;
+      font: 700 22px "Barlow Condensed", sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rank-category-heading::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(121,185,237,.45), transparent);
+    }
+
+    .rank-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .rank-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(121,185,237,.5);
+    }
+
+    .rank-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: transparent;
+      transition: background .2s ease;
+    }
+
+    .rank-card:hover::after {
+      background: #8bcaff;
+    }
+
+    .rank-number {
+      color: #a9d8fc;
+      font: 800 23px "Barlow Condensed", sans-serif;
+    }
+
+    /* ABTEILUNGEN */
+    .department-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease;
+    }
+
+    .department-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .department-code {
+      font: 800 36px "Barlow Condensed", sans-serif;
+      letter-spacing: 2px;
+    }
+
+    /* SCHULUNGEN */
+    .training-card {
+      border-left: 2px solid rgba(121,185,237,.35);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .training-card:hover {
+      border-color: #8bcaff;
+      transform: translateX(4px);
+    }
+
+    /* MEETINGS */
+    .meetings-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-box {
+      border: 1px solid rgba(121,185,237,.28);
+      background: rgba(5,19,32,.65);
+      backdrop-filter: blur(10px);
+    }
+
+    .countdown > div {
+      border-right: 1px solid rgba(121,185,237,.16);
+    }
+
+    .countdown > div:last-child {
+      border-right: 0;
+    }
+
+    /* ARBEITSZEUGNIS */
+    .certificate {
+      position: relative;
+      overflow: hidden;
+      color: #e4eff9;
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(69,130,180,.2), transparent 40%),
+        linear-gradient(145deg, #10243a, #081827);
+      border: 1px solid rgba(125,177,218,.4);
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .certificate::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(164,208,241,.18);
+      pointer-events: none;
+    }
+
+    .certificate-header h3,
+    .certificate > h2,
+    .certificate h4 {
+      color: #e0efff;
+    }
+
+    .certificate-overline,
+    .certificate-header p,
+    .certificate-intro,
+    .certificate > p,
+    .certificate-data small,
+    .certificate-signature span {
+      color: #9bb4ca;
+    }
+
+    .certificate-data,
+    .certificate-rating {
+      background: rgba(35,68,99,.48);
+      border: 1px solid rgba(125,177,218,.2);
+    }
+
+    .certificate-data strong {
+      color: #e0edf9;
+    }
+
+    .certificate-rule {
+      background: linear-gradient(90deg, #6ea8d8, #284a68);
+    }
+
+    .certificate-rating strong {
+      color: #a4d0f1;
+    }
+
+    .certificate-rating span {
+      color: #9eb4ca;
+    }
+
+    .certificate-courses span {
+      color: #c3e2fb;
+      background: rgba(61,112,151,.2);
+      border: 1px solid rgba(110,168,216,.28);
+    }
+
+    .certificate-signature strong {
+      color: #b8d8f2;
+      font-family: "Allura", cursive;
+      font-size: 42px;
+      font-weight: 400;
+      text-shadow: 0 2px 10px rgba(0,0,0,.25);
+    }
+
+    .signature-line {
+      border-color: rgba(164,208,241,.45);
+    }
+
+    .certificate-footer {
+      color: #829bb3;
+      border-color: rgba(164,208,241,.2);
+    }
+
+    /* ABSCHLUSS */
+    .closing-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center, rgba(39,87,128,.25), transparent 55%),
+        linear-gradient(145deg, #071321, #0d2236, #071321);
+    }
+
+    .closing-section::before {
+      content: "LSPD";
+      position: absolute;
+      right: -20px;
+      bottom: -90px;
+      color: rgba(180,220,250,.035);
+      font: 800 260px "Barlow Condensed", sans-serif;
+      pointer-events: none;
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .closing-signature {
+      color: #c0e0fb;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+    }
+
+    .closing-signature span {
+      display: none;
+    }
+
+    .closing-thanks {
+      display: block;
+      margin-top: 25px;
+      color: #9cccf2;
+      letter-spacing: 2px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    /* EXTRA FEATURES */
+    .quick-access {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 0 auto 30px;
+      max-width: 1150px;
+      padding: 0 25px;
+    }
+
+    .quick-access a {
+      display: block;
+      padding: 17px;
+      color: #bcd6eb;
+      text-decoration: none;
+      background: rgba(12,31,49,.8);
+      border: 1px solid rgba(121,185,237,.15);
+      transition: .2s ease;
+    }
+
+    .quick-access a:hover {
+      border-color: rgba(121,185,237,.55);
+      background: rgba(27,61,91,.65);
+      transform: translateY(-3px);
+    }
+
+    .quick-access small {
+      display: block;
+      margin-bottom: 7px;
+      color: #6ea8d8;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .quick-access strong {
+      font: 600 18px "Barlow Condensed", sans-serif;
+    }
+
+    .back-to-top {
+      z-index: 50;
+    }
+
+    @media (max-width: 760px) {
+      .quick-access {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-chapter {
+        grid-template-columns: 42px minmax(0,1fr);
+        gap: 12px;
+      }
+
+      .story-chapter-number {
+        font-size: 29px;
+      }
+
+      .story-panel {
+        padding: 20px;
+      }
+
+      .loader-content {
+        padding: 35px 22px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .quick-access {
+        grid-template-columns: 1fr 1fr;
+        padding: 0 15px;
+      }
+
+      .quick-access a {
+        padding: 13px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      #certificate,
+      #certificate * {
+        visibility: visible;
+      }
+
+      #certificate {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        color: #e8f1fa !important;
+        background: #10243a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      #certificate .certificate-data,
+      #certificate .certificate-rating {
+        background: #1b3854 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LSPD LOADING SCREEN -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+
+      <div class="loader-emblem">
+        <img
+          src="https://gta5grand.com/forum/attachments/12335/"
+          alt="LSPD Emblem"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='LSPD';"
+        >
+      </div>
+
+      <span class="loader-kicker">CITY OF LOS SANTOS · SAN ANDREAS</span>
+      <h1>LOS SANTOS POLICE DEPARTMENT</h1>
+      <div class="loader-divider"></div>
+
+      <p id="loaderStatus">Sichere Verbindung wird hergestellt ...</p>
+      <span class="loader-status-extra">AUTHORIZED SYSTEM ACCESS</span>
+
+      <div class="loader-track">
+        <span id="loaderProgress"></span>
+      </div>
+
+      <div class="loader-bottom">
+        <span>SYSTEM INITIALIZATION</span>
+        <strong id="loaderPercent">0%</strong>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a class="brand" href="#home">
+      <img
+        src="https://gta5grand.com/forum/attachments/12335/"
+        alt="LSPD Logo"
+      >
+      <span>
+        <strong>LSPD</strong>
+        <small>LOS SANTOS POLICE DEPARTMENT</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Start</a>
+      <a href="#profil">Profil</a>
+      <a href="#geschichte">Geschichte</a>
+      <a href="#laufbahn">Laufbahn</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#konzept">RP-Vorschläge</a>
+      <a href="#organisation">Organisation</a>
+      <a href="#dienstgrade">Dienstgrade</a>
+      <a href="#abteilungen">Abteilungen</a>
+      <a href="#ausbildung">Ausbildung</a>
+      <a href="#meetings">Meetings</a>
+      <a href="#arbeitszeugnis">Arbeitszeugnis</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          LOS SANTOS POLICE DEPARTMENT
+        </div>
+
+        <p class="hero-overline">PERSONAL PRESENTATION · SAN ANDREAS</p>
+
+        <h1>ISAIAH<br><span>WINCHESTER</span></h1>
+
+        <p class="hero-description">
+          Verantwortung übernehmen. Menschen führen.
+          Das Los Santos Police Department gemeinsam weiterentwickeln.
+        </p>
+
+        <div class="hero-meta">
+          <span>PERSONALAKTE <b>303351</b></span>
+          <span>DERZEITIGE POSITION <b>VICE CHIEF SAHP</b></span>
+          <span>DIENSTGRAD <b>RANG 29</b></span>
+        </div>
+
+        <a class="primary-button" href="#profil">
+          Vorstellung ansehen <span>→</span>
+        </a>
+
+      </div>
+
+      <div class="hero-side-label">
+        SERVICE · DISCIPLINE · INTEGRITY
+      </div>
+
+      <div class="hero-bottom">
+        <span>PERSONALVORSTELLUNG · ORGANISATIONSKONZEPT</span>
+        <a href="#profil">WEITER SCROLLEN ↓</a>
+      </div>
+
+    </section>
+
+    <!-- QUICK ACCESS -->
+    <div class="quick-access">
+      <a href="#geschichte">
+        <small>01 · BACKGROUND</small>
+        <strong>Meine Geschichte</strong>
+      </a>
+
+      <a href="#laufbahn">
+        <small>02 · EXPERIENCE</small>
+        <strong>Meine Laufbahn</strong>
+      </a>
+
+      <a href="#organisation">
+        <small>03 · STRUCTURE</small>
+        <strong>Organisation</strong>
+      </a>
+
+      <a href="#dienstgrade">
+        <small>04 · RANKS</small>
+        <strong>Rangsystem</strong>
+      </a>
+    </div>
+
+    <!-- PROFIL -->
+    <section class="section profile-section" id="profil">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">01 / PERSONALAKTE</span>
+          <h2>Persönliches Profil</h2>
+        </div>
+
+        <p>
+          Ein Überblick über meine Person und meine derzeitige Position
+          innerhalb der staatlichen Organisationen.
+        </p>
+      </div>
+
+      <div class="profile-grid">
+
+        <div class="profile-photo-wrap">
+          <img
+            class="profile-photo"
+            src="https://cdn.discordapp.com/attachments/844113542822887434/1581289480088723548/image.png?ex=6b1e9216&is=6b1d4096&hm=3984a538816d7a98aa39a3498e666c9743c3e78345c85f4ac67f7b56ec776f55&"
+            alt="Isaiah Winchester"
+          >
+
+          <div class="photo-caption">
+            <span class="status-dot"></span>
+            PERSONALFOTO · LSPD-AKTE
+          </div>
+        </div>
+
+        <div class="profile-info">
+
+          <span class="small-label">PERSONALIEN</span>
+          <h3>Isaiah Winchester</h3>
+
+          <p class="profile-intro">
+            Ich bin eine engagierte und verantwortungsbewusste Person,
+            die bereits verschiedene Erfahrungen innerhalb staatlicher
+            und nichtstaatlicher Organisationen sammeln konnte.
+            Besonders wichtig sind mir Zusammenhalt, Zuverlässigkeit
+            und ein respektvoller Umgang.
+          </p>
+
+          <div class="info-grid">
+
+            <div>
+              <small>IC-Name</small>
+              <strong>Isaiah Winchester</strong>
+            </div>
+
+            <div>
+              <small>IC-Visum</small>
+              <strong>25</strong>
+            </div>
+
+            <div>
+              <small>Reisepassnummer</small>
+              <strong>303351</strong>
+            </div>
+
+            <div>
+              <small>OOC-Name</small>
+              <strong>Achilleas</strong>
+            </div>
+
+            <div>
+              <small>OOC-Alter</small>
+              <strong>18</strong>
+            </div>
+
+            <div>
+              <small>Discord</small>
+              <strong>zachixy</strong>
+            </div>
+
+            <div>
+              <small>Aktivität</small>
+              <strong>2–8 Stunden täglich</strong>
+            </div>
+
+            <div>
+              <small>Derzeitige Position</small>
+              <strong>Vice Chief of SAHP · Rang 29</strong>
+            </div>
+
+          </div>
+
+          <div class="profile-tags">
+            <span>FÜHRUNGSERFAHRUNG</span>
+            <span>TEAMFÄHIGKEIT</span>
+            <span>ORGANISATION</span>
+            <span>KOMMUNIKATION</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GESCHICHTE -->
+    <section class="section story-section" id="geschichte">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">02 / PERSONAL BACKGROUND</span>
+          <h2>Meine Geschichte</h2>
+        </div>
+
+        <p>
+          Fünf Stationen, die meinen bisherigen Weg geprägt haben
+          und mich zu meiner heutigen Position geführt haben.
+        </p>
+      </div>
+
+      <div class="story-panel">
+
+        <div class="story-mark">„</div>
+
+        <div class="story-chapter">
+          <div class="story-chapter-number">01</div>
+
+          <div>
+            <h3>MEIN ANFANG IN LOS SANTOS</h3>
+            <h4>Ein Weg mit einem klaren Ziel</h4>
+
+            <p>
+              Als ich nach Los Santos kam, entschied ich mich zunächst
+              für die National Guard, da ich meinem Vater folgen und
+              ebenfalls dem Staat dienen wollte. Während meiner Zeit
+              dort sammelte ich erste Erfahrungen und erhielt einen
+              Einblick in den staatlichen Dienst.
+            </p>
+
+            <p>
+              Allerdings kam es innerhalb der Organisation wiederholt
+              zu Korruptionsfällen, mit denen ich mich persönlich nicht
+              identifizieren konnte. Da diese Entwicklung nicht meinen
+              Vorstellungen von einem verantwortungsvollen Staatsdienst
+              entsprach, entschied ich mich schließlich, die National
+              Guard zu verlassen.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="story-chapter-number">02</div>
+
+          <div>
+            <h3>MEIN WEG ZUM SAHP</h3>
+            <h4>Eine neue berufliche Perspektive</h4>
+
+            <p>
+              Auf der Suche nach einer neuen Aufgabe entdeckte ich das
+              San Andreas Highway Patrol. Da sich die Organisation
+              direkt am West Highway und somit in der Nähe meines Hauses
+              befand, entschied ich mich für einen Beitritt.
+            </p>
+
+            <p>
+              Schnell fand ich meinen Platz innerhalb der Organisation.
+              Durch Engagement, Zuverlässigkeit und Loyalität konnte
+              ich mich Schritt für Schritt weiterentwickeln und wurde
+              zunehmend in den Dienstalltag eingebunden.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="story-chapter-number">03</div>
+
+          <div>
+            <h3>EIN KURZER UMWEG ZUM FIB</h3>
+            <h4>Neue Erfahrungen sammeln</h4>
+
+            <p>
+              Zwischenzeitlich wollte ich mich beim Federal Investigation
+              Bureau neu ausprobieren und eine andere Richtung einschlagen.
+              Ich wollte weitere Erfahrungen sammeln und eine andere
+              staatliche Organisation kennenlernen.
+            </p>
+
+            <p>
+              Allerdings musste ich nach ungefähr drei Wochen aufgrund
+              persönlicher Belastungen eine Auszeit nehmen. Anschließend
+              wurde mir klar, dass mein Platz weiterhin beim SAHP liegt.
+              Deshalb entschied ich mich dazu, zur Organisation zurückzukehren.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="story-chapter-number">04</div>
+
+          <div>
+            <h3>MEINE ZEIT BEIM SAHP</h3>
+            <h4>Erfahrung und Verantwortung</h4>
+
+            <p>
+              Zurück beim SAHP setzte ich meinen Dienst fort und arbeitete
+              mich unter Gianluca Novack bis auf Rang 25 hoch. Zusätzlich
+              durfte ich Verantwortung auf der TOW-Leitungsebene übernehmen.
+              Dadurch konnte ich weitere Erfahrungen in der Organisation
+              und Betreuung von Mitarbeitern sammeln.
+            </p>
+
+            <p>
+              Während dieser Zeit kam es zu einer schweren Schießerei,
+              bei der ich mehrere geschätzte Kollegen verlor. Dieses
+              Ereignis prägte mich nachhaltig. Es waren Kollegen, mit
+              denen ich gemeinsam Dienst geleistet und viele Erfahrungen
+              gesammelt hatte.
+            </p>
+
+            <p>
+              Ich nahm mir damals fest vor, eines Tages selbst Teil der
+              Leaderschaft zu werden. Ich wollte dafür sorgen, dass meine
+              Mitarbeiter bestmöglich geführt und geschützt werden und
+              dass Zusammenhalt und Sicherheit innerhalb der Organisation
+              nicht nur Worte bleiben, sondern im Alltag gelebt werden.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="story-chapter-number">05</div>
+
+          <div>
+            <h3>WO ICH HEUTE STEHE</h3>
+            <h4>Rang 29 – Ein weiterer Schritt nach vorne</h4>
+
+            <p>
+              Mittlerweile habe ich Rang 29 erreicht. Auf meinem bisherigen
+              Weg wurde ich von einem langjährigen und loyalen Freund
+              begleitet, unter dessen Führung ich mich weiterentwickeln
+              und zusätzliche Verantwortung übernehmen konnte.
+            </p>
+
+            <p>
+              Für mich bedeutet dieser Rang nicht nur eine Auszeichnung,
+              sondern vor allem Verantwortung. Mein Ziel ist es, meine
+              gesammelten Erfahrungen weiterzugeben und eines Tages als
+              Leader eine Organisation zu führen, in der Zusammenhalt,
+              Loyalität und Sicherheit an erster Stelle stehen.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LAUFBAHN -->
+    <section class="section career-section" id="laufbahn">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">03 / DIENSTLICHER WERDEGANG</span>
+          <h2>Meine bisherige Laufbahn</h2>
+        </div>
+
+        <p>
+          Erfahrungen und Stationen, die mir Einblicke in unterschiedliche
+          Organisationsstrukturen ermöglicht haben.
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <article class="timeline-item">
+          <span class="timeline-point"></span>
+          <div class="timeline-date">NATIONAL GUARD</div>
+          <h3>Private Class · Rang 12</h3>
+          <p>
+            Erste Erfahrungen im staatlichen Dienst und Einblicke in
+            die organisatorischen Abläufe der National Guard.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-point"></span>
+          <div class="timeline-date">FEDERAL INVESTIGATION BUREAU</div>
+          <h3>First Class Agent · Rang 12</h3>
+          <p>
+            Zwischenzeitlicher Wechsel zum FIB, um neue Erfahrungen
+            innerhalb einer anderen staatlichen Organisation zu sammeln.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-point"></span>
+          <div class="timeline-date">VAGOS</div>
+          <h3>Vize-Leitung und Leitung</h3>
+          <p>
+            Erfahrungen in der Organisation und Führung einer Gruppierung
+            sowie in der Koordination ihrer Mitglieder.
+          </p>
+        </article>
+
+        <article class="timeline-item current">
+          <span class="timeline-point"></span>
+          <div class="timeline-date">SAN ANDREAS HIGHWAY PATROL</div>
+          <h3>Vice Chief of SAHP · Rang 29</h3>
+          <p>
+            Aktuelle Führungsposition mit Verantwortung für organisatorische
+            Abläufe, die Unterstützung der Führungsebene und die
+            Zusammenarbeit innerhalb der Behörde.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MOTIVATION -->
+    <section class="section leadership-section" id="motivation">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">04 / MOTIVATION</span>
+          <h2>Warum ich Verantwortung übernehmen möchte</h2>
+        </div>
+
+        <p>
+          Führung bedeutet für mich mehr als eine Position oder einen Rang.
+          Es geht darum, Verantwortung zu übernehmen und gemeinsam etwas
+          aufzubauen.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <span class="feature-number">01</span>
+          <h3>Erfahrung weitergeben</h3>
+          <p>
+            Durch meine bisherigen Führungspositionen weiß ich, wie wichtig
+            klare Abläufe und eine verlässliche Führung sind. Dieses Wissen
+            möchte ich an andere Beamte weitergeben.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <h3>Menschen entwickeln</h3>
+          <p>
+            Neue Mitglieder sollen eine faire Chance bekommen, sich zu
+            beweisen, dazuzulernen und sich innerhalb des LSPD
+            weiterzuentwickeln.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">03</span>
+          <h3>Zusammenhalt stärken</h3>
+          <p>
+            Eine funktionierende Behörde entsteht durch Kommunikation,
+            gegenseitigen Respekt und eine Führung, die für ihre Mitglieder
+            ansprechbar bleibt.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MEINE VORSCHLÄGE FÜRS BESSERE RP -->
+    <section class="section concept-section" id="konzept">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">05 / RP-ENTWICKLUNG</span>
+          <h2>Meine Vorschläge fürs bessere RP</h2>
+        </div>
+
+        <p>
+          Konkrete Ansätze, um den Polizeialltag abwechslungsreicher,
+          strukturierter und glaubwürdiger zu gestalten.
+        </p>
+      </div>
+
+      <div class="concept-banner">
+        <div class="concept-banner-icon">LSPD</div>
+
+        <div>
+          <span class="small-label">MEIN GRUNDSATZ</span>
+          <h3>Qualität vor Quantität</h3>
+          <p>
+            Mein Ziel ist es, nicht einfach möglichst viele Einsätze
+            durchzuführen, sondern Situationen mit gutem Roleplay,
+            nachvollziehbaren Abläufen und einer vernünftigen Kommunikation
+            zu gestalten.
+          </p>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <span class="concept-number">01</span>
+          <h3>Strukturierte Ausbildung</h3>
+          <p>
+            Jeder neue Beamte soll eine nachvollziehbare Grundausbildung
+            durchlaufen. Erst nach erfolgreichem Abschluss und
+            entsprechender Freigabe erfolgt der eigenständige Dienst.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-number">02</span>
+          <h3>Klare Aufstiegsmöglichkeiten</h3>
+          <p>
+            Leistung, Aktivität, Zuverlässigkeit und Verhalten sollen
+            bei Beförderungen berücksichtigt werden. Jeder Beamte soll
+            wissen, welche Voraussetzungen für den nächsten Schritt gelten.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-number">03</span>
+          <h3>Mehr Zusammenarbeit</h3>
+          <p>
+            Eine engere Abstimmung mit anderen staatlichen Organisationen
+            wie LI und EMS kann Einsatzsituationen verbessern und
+            gemeinsames Roleplay fördern.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-number">04</span>
+          <h3>Abwechslungsreiche Einsätze</h3>
+          <p>
+            Durch regelmäßige Events, Trainings und gemeinsame
+            Einsatzübungen soll der Dienstalltag abwechslungsreich
+            bleiben und die Zusammenarbeit gestärkt werden.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-number">05</span>
+          <h3>Faire Bürgerkontakte</h3>
+          <p>
+            Ein professioneller Umgang mit Bürgern steht im Mittelpunkt.
+            Maßnahmen sollen nachvollziehbar, verhältnismäßig und im
+            Rahmen der geltenden Regeln durchgeführt werden.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-number">06</span>
+          <h3>Aktive Führung</h3>
+          <p>
+            Die Führungsebene soll präsent und ansprechbar sein,
+            Rückmeldungen ernst nehmen und bei größeren Situationen
+            klare Entscheidungen ermöglichen.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ORGANISATION -->
+    <section class="section organization-section" id="organisation">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">06 / DIENSTWEGE & VERANTWORTUNG</span>
+          <h2>Konzept unserer Organisation</h2>
+        </div>
+
+        <p>
+          Klare Zuständigkeiten und nachvollziehbare Abläufe bilden die
+          Grundlage einer funktionierenden Polizeibehörde.
+        </p>
+      </div>
+
+      <div class="organization-note">
+        <span class="note-label">STREIFENDIENST-REGELUNG</span>
+        <p>
+          <strong>Solostreife ab Rang 11+ mit entsprechender Ausbildungsfreigabe erlaubt.</strong>
+          Beamte unter Rang 11 sammeln ihre ersten Erfahrungen grundsätzlich
+          im begleiteten Streifendienst.
+        </p>
+      </div>
+
+      <div class="organization-grid">
+
+        <article class="organization-card">
+          <div class="org-card-top">
+            <span>01</span>
+            <span class="org-label">FÜHRUNG & VORBILD</span>
+          </div>
+
+          <h3>Aufgaben des High Commands</h3>
+
+          <p>
+            Das High Command soll innerhalb des LSPD vor allem als Vorbild
+            für neue und bestehende Beamte auftreten. Respektvolles Verhalten,
+            Zuverlässigkeit und ein professioneller Umgang mit Situationen
+            sollen aktiv vorgelebt werden.
+          </p>
+
+          <p>
+            Darüber hinaus koordiniert das High Command größere Einsatzlagen.
+            Bei Geiselnahmen übernimmt es – sofern keine höhergestellte
+            Führungskraft anwesend ist – die Koordination, Verhandlungsführung
+            und Einsatzleitung. Dazu gehört auch, die beteiligten Beamten
+            sinnvoll einzuteilen und den Überblick über die Situation zu behalten.
+          </p>
+        </article>
+
+        <article class="organization-card">
+          <div class="org-card-top">
+            <span>02</span>
+            <span class="org-label">EINSTIEG</span>
+          </div>
+
+          <h3>Aufnahme neuer Beamter</h3>
+
+          <p>
+            Ab Visum-Stufe 10 können Bewerber den regulären Einstieg in
+            den Streifendienst anstreben. Ab Visum-Stufe 5 besteht die
+            Möglichkeit, über die TOW-Abteilung erste Erfahrungen
+            innerhalb des LSPD zu sammeln.
+          </p>
+
+          <p>
+            Die Grundausbildung und die jeweils erforderlichen Schulungen
+            bilden die Voraussetzung für weitere Aufgaben und Tätigkeiten.
+          </p>
+        </article>
+
+        <article class="organization-card">
+          <div class="org-card-top">
+            <span>03</span>
+            <span class="org-label">ENTWICKLUNG</span>
+          </div>
+
+          <h3>Abteilungs- und Karrierewege</h3>
+
+          <p>
+            Ab Rang 11 können Beamte – auch unterhalb der Visum-Stufe 10 –
+            bei entsprechender Eignung und nach den geltenden Voraussetzungen
+            aus dem reinen TOW-Aufgabenbereich heraus weitere Laufbahnen
+            anstreben.
+          </p>
+
+          <p>
+            Die Abteilungen sollen klare Ansprechpartner und nachvollziehbare
+            Anforderungen haben, damit jeder Beamte seine Entwicklung planen kann.
+          </p>
+        </article>
+
+        <article class="organization-card">
+          <div class="org-card-top">
+            <span>04</span>
+            <span class="org-label">BEGLEITUNG</span>
+          </div>
+
+          <h3>Streifen- und Einsatzdienst</h3>
+
+          <p>
+            Neue Beamte werden zunächst durch erfahrene Kollegen begleitet.
+            Dabei stehen Funkdisziplin, rechtliche Grundlagen, Kommunikation
+            und das richtige Verhalten in unterschiedlichen Einsatzsituationen
+            im Mittelpunkt.
+          </p>
+
+          <p>
+            Nach erfolgreicher Ausbildung und Freigabe können weitere
+            Aufgaben eigenständig übernommen werden.
+          </p>
+        </article>
+
+        <article class="organization-card">
+          <div class="org-card-top">
+            <span>05</span>
+            <span class="org-label">FÜHRUNGSNACHWUCHS</span>
+          </div>
+
+          <h3>Weg ins High Command</h3>
+
+          <p>
+            Ab Rang 15 können geeignete Detective-Beamte ihr Interesse
+            an einer Position im High Command bekunden. Entscheidend
+            sind dabei Leistung, Aktivität, Zuverlässigkeit, Erfahrung
+            und die persönliche Eignung.
+          </p>
+
+          <p>
+            Die Möglichkeit soll engagierten Mitgliedern eine Perspektive
+            bieten, ohne eine Beförderung automatisch zu garantieren.
+          </p>
+        </article>
+
+        <article class="organization-card">
+          <div class="org-card-top">
+            <span>06</span>
+            <span class="org-label">VERANTWORTUNG</span>
+          </div>
+
+          <h3>Zusammenarbeit der Führungsebenen</h3>
+
+          <p>
+            Abteilungsleitungen, Command und High Command stimmen sich
+            regelmäßig ab. Zuständigkeiten sollen klar verteilt sein,
+            damit Informationen zuverlässig weitergegeben und
+            Entscheidungen nachvollziehbar getroffen werden.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RANGSYSTEM -->
+    <section class="section ranks-section" id="dienstgrade">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">07 / DIENSTGRADSTRUKTUR</span>
+          <h2>Rangsystem des LSPD</h2>
+        </div>
+
+        <p>
+          Wähle eine Kategorie aus oder suche gezielt nach einem Dienstgrad.
+          Die Rangstruktur schafft klare Verantwortlichkeiten innerhalb
+          des Departments.
+        </p>
+      </div>
+
+      <div class="rank-toolbar">
+
+        <div class="rank-tabs" id="rankTabs">
+          <button class="rank-tab active" data-category="all">Alle Ränge</button>
+          <button class="rank-tab" data-category="leadership">Leaderschaft</button>
+          <button class="rank-tab" data-category="department">Abteilungsleiter</button>
+          <button class="rank-tab" data-category="highcommand">High Command</button>
+          <button class="rank-tab" data-category="command">Command</button>
+          <button class="rank-tab" data-category="officer">Officer</button>
+          <button class="rank-tab" data-category="rookie">Rookie</button>
+          <button class="rank-tab" data-category="other">Sonstige</button>
+        </div>
+
+        <input
+          id="rankSearch"
+          class="rank-search"
+          type="search"
+          placeholder="Dienstgrad oder Rang suchen ..."
+          autocomplete="off"
+        >
+
+      </div>
+
+      <div class="rank-result-line">
+        <span id="rankResultCount">30 Dienstgrade</span>
+        <span>LOS SANTOS POLICE DEPARTMENT</span>
+      </div>
+
+      <div class="rank-display" id="rankDisplay"></div>
+
+    </section>
+
+    <!-- ABTEILUNGEN -->
+    <section class="section departments-section" id="abteilungen">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">08 / SPEZIALISIERUNGEN</span>
+          <h2>Unsere Abteilungen</h2>
+        </div>
+
+        <p>
+          Jede Abteilung übernimmt einen eigenen Aufgabenbereich und trägt
+          zum reibungslosen Ablauf des LSPD bei.
+        </p>
+      </div>
+
+      <div class="department-grid">
+
+        <article class="department-card">
+          <span class="department-code">IAD</span>
+          <h3>Internal Affairs Division</h3>
+          <p>
+            Bearbeitung interner und externer Beschwerden, Bodycam-Anfragen
+            sowie Prüfung möglicher Dienstvergehen und disziplinarischer
+            Maßnahmen.
+          </p>
+        </article>
+
+        <article class="department-card">
+          <span class="department-code">HR</span>
+          <h3>Human Resources</h3>
+          <p>
+            Verwaltung der Personalakten, Mitgliederübersichten,
+            Beförderungen, Einstellungen und Entlassungen.
+          </p>
+        </article>
+
+        <article class="department-card">
+          <span class="department-code">SWAT</span>
+          <h3>Special Weapons and Tactics</h3>
+          <p>
+            Unterstützung bei taktisch anspruchsvollen und besonders
+            gefährlichen Einsatzlagen sowie Durchführung spezieller Trainings.
+          </p>
+        </article>
+
+        <article class="department-card">
+          <span class="department-code">CTF</span>
+          <h3>Crime Task Force</h3>
+          <p>
+            Beweissicherung und Ermittlungen im Zusammenhang mit
+            Gruppierungen und Familien sowie zivile Ermittlungsarbeit.
+          </p>
+        </article>
+
+        <article class="department-card">
+          <span class="department-code">TD</span>
+          <h3>Training Department</h3>
+          <p>
+            Ausbildung neuer Beamter, Durchführung von Prüfungen und
+            Vorbereitung auf die jeweiligen Aufgaben im Polizeidienst.
+          </p>
+        </article>
+
+        <article class="department-card">
+          <span class="department-code">PR</span>
+          <h3>Public Relations</h3>
+          <p>
+            Öffentlichkeitsarbeit, interne und globale Veranstaltungen
+            sowie Kontakt und Austausch mit der Bevölkerung.
+          </p>
+        </article>
+
+        <article class="department-card">
+          <span class="department-code">TOW</span>
+          <h3>Tow Department</h3>
+          <p>
+            Abschleppmaßnahmen, Verkehrsüberwachung und
+            Geschwindigkeitsmessungen. Einstieg ab Visum-Stufe 5 möglich.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="department-notice">
+        <strong>Wichtige Regelung:</strong>
+        Jedes Mitglied des LSPD muss sich mindestens einer Abteilung
+        anschließen und dort aktiv mitarbeiten.
+      </div>
+
+    </section>
+
+    <!-- EINSTIEG -->
+    <section class="recruitment-section">
+
+      <div class="recruitment-image"></div>
+
+      <div class="recruitment-content">
+
+        <span class="section-index">09 / DEIN WEG ZUM LSPD</span>
+
+        <h2>Eine Behörde.<br><span>Ein gemeinsames Ziel.</span></h2>
+
+        <p>
+          Bereit für den Polizeidienst? Werde Teil des Los Santos Police
+          Department und starte deine Karriere in einer aktiven staatlichen
+          Behörde. Dich erwarten ein klar strukturierter Einstieg, eine
+          praxisnahe Ausbildung und die Chance, dich durch Einsatzbereitschaft,
+          Teamfähigkeit und Zuverlässigkeit stetig weiterzuentwickeln.
+        </p>
+
+        <p>
+          Ab Visum-Stufe 5 steht dir der Einstieg in unsere TOW-Abteilung offen;
+          ab Visum-Stufe 10 kannst du dich direkt für den regulären Streifendienst
+          bewerben. Je nach Eignung und Bedarf wächst du in deine Aufgaben hinein
+          und findest deinen festen Platz im LSPD.
+        </p>
+
+        <div class="recruitment-steps">
+          <span>01 · Bewerbung</span>
+          <span>02 · Grundausbildung</span>
+          <span>03 · Dienstfreigabe</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ROOKIE -->
+    <section class="section rookie-section" id="rookie">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">10 / ERSTE DIENSTSCHRITTE</span>
+          <h2>Der Weg eines neuen Beamten</h2>
+        </div>
+
+        <p>
+          Theorie vor Praxis – sicher und vorbereitet in den Dienst.
+        </p>
+      </div>
+
+      <div class="rookie-grid">
+
+        <article class="rookie-card">
+          <span class="step-tag">SCHRITT 01</span>
+          <h3>Grundausbildung</h3>
+          <p>
+            Jeder neue Beamte beginnt mit der Grundausbildung und den
+            grundlegenden Funkregeln. Hier werden die wichtigsten Abläufe
+            und Verhaltensweisen vermittelt.
+          </p>
+        </article>
+
+        <article class="rookie-card">
+          <span class="step-tag">SCHRITT 02</span>
+          <h3>Ausbildungsfreigabe</h3>
+          <p>
+            Der reguläre Dienst erfolgt erst nach erfolgreich absolvierter
+            Ausbildung und entsprechender Freigabe durch die zuständigen
+            Ausbilder.
+          </p>
+        </article>
+
+        <article class="rookie-card">
+          <span class="step-tag">SCHRITT 03</span>
+          <h3>Weitere Schulungen</h3>
+          <p>
+            Je nach Aufgabenbereich folgen zusätzliche Kurse. Die benötigten
+            Ausbildungen richten sich nach Rang, Abteilung und Einsatzgebiet.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="tow-path">
+
+        <div>
+          <span class="small-label">ALTERNATIVER EINSTIEG</span>
+          <h3>Der Einstieg über TOW</h3>
+        </div>
+
+        <p>
+          Unter Visum-Stufe 10 erfolgt der Einstieg zunächst über TOW-Aufgaben.
+          Neben der Grundausbildung werden die TOW- oder Blitzerschulung
+          absolviert. Ab Visum-Stufe 10 und mit den erforderlichen weiteren
+          Ausbildungen ist der Wechsel in den regulären Streifendienst möglich.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- AUSBILDUNGEN -->
+    <section class="section training-section" id="ausbildung">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">11 / QUALIFIKATIONEN</span>
+          <h2>Ausbildungen & Schulungen</h2>
+        </div>
+
+        <p>
+          Die erforderlichen Schulungen sichern einen einheitlichen
+          Ausbildungsstand und bereiten auf besondere Aufgaben vor.
+        </p>
+      </div>
+
+      <div class="training-grid">
+
+        <article class="training-card">
+          <span>GA</span>
+          <div>
+            <h3>Grundausbildung</h3>
+            <p>
+              Grundlagen des Polizeidienstes und grundlegende Funkkenntnisse.
+              Einstieg von R01 bis R04.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>TOW</span>
+          <div>
+            <h3>TOW-Schulung</h3>
+            <p>
+              Ausbildung für Abschleppmaßnahmen und die Aufgaben innerhalb
+              der TOW-Abteilung.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>BLA</span>
+          <div>
+            <h3>Blitzerschulung</h3>
+            <p>
+              Einweisung in die Geschwindigkeitsüberwachung und den korrekten
+              Umgang mit Blitzern.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>OK / FA</span>
+          <div>
+            <h3>Ortskunde & Fahrtauglichkeit</h3>
+            <p>
+              Ortskenntnisse und sichere Fahrzeugführung. Beide Ausbildungen
+              werden ab Rang 7 benötigt.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>LTVI</span>
+          <div>
+            <h3>Inhaftierungsschulung</h3>
+            <p>
+              Grundlagen der Inhaftierung und der damit verbundenen Abläufe.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>SPGA</span>
+          <div>
+            <h3>Staatsgefängnisschulung</h3>
+            <p>
+              Ausbildung für den Umgang mit Inhaftierten und die Abläufe
+              im Staatsgefängnis.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>ESR</span>
+          <div>
+            <h3>Eventschulung</h3>
+            <p>
+              Ab Rang 4. Vorbereitung auf Events, globale und lokale Situationen
+              sowie Ammu-Nation-Raubüberfälle.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>KS</span>
+          <div>
+            <h3>Konvoischulung</h3>
+            <p>
+              Ab Rang 8 und mit Fahrtauglichkeit. Koordination und Durchführung
+              von Konvois.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>FTK</span>
+          <div>
+            <h3>Flugtauglichkeitsschulung</h3>
+            <p>
+              Ab Rang 10 und mit entsprechender ACU-Voraussetzung.
+              Vorbereitung auf die luftgestützte Unterstützung.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>ZE</span>
+          <div>
+            <h3>Zivileinsatzprüfung</h3>
+            <p>
+              Ab Rang 10 mit SOU-Voraussetzung. Grundlagen für zivile Einsätze,
+              Informationsgewinnung und Beweissicherung.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>JP</span>
+          <div>
+            <h3>Juraprüfung</h3>
+            <p>
+              Ab Rang 10. Vermittlung rechtlicher Grundlagen und Vorbereitung
+              auf eigenständige Streifenfahrten.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>EL / VHF</span>
+          <div>
+            <h3>Einsatzleitung & Verhandlungsführung</h3>
+            <p>
+              Ab Rang 18. Vorbereitung auf Verhandlungen bei Raubüberfällen
+              und die Leitung größerer Einsatzlagen.
+            </p>
+          </div>
+        </article>
+
+        <article class="training-card">
+          <span>AKS</span>
+          <div>
+            <h3>Anti-Korruptions-Schulung</h3>
+            <p>
+              Voraussetzung für eine Bewerbung innerhalb des High Commands.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MEETINGS -->
+    <section class="meetings-section" id="meetings">
+
+      <div class="meetings-image"></div>
+
+      <div class="meetings-content">
+
+        <span class="section-index">12 / INTERNE ABSTIMMUNG</span>
+        <h2>Meetings & Besprechungen</h2>
+
+        <p>
+          Regelmäßige Besprechungen sorgen für klare Kommunikation,
+          aktuelle Informationen und eine gemeinsame Ausrichtung aller
+          Mitglieder.
+        </p>
+
+        <div class="meeting-list">
+
+          <div>
+            <span>WEEKLY MEETING</span>
+            <strong>Samstag · 19:00 Uhr</strong>
+          </div>
+
+          <div>
+            <span>MID-WEEK MEETING</span>
+            <strong>Mittwoch · 19:00 Uhr</strong>
+          </div>
+
+          <div>
+            <span>ABTEILUNGSLEITER</span>
+            <strong>Freitag · 19:30 Uhr</strong>
+          </div>
+
+        </div>
+
+        <div class="countdown-box">
+
+          <span class="small-label">NÄCHSTER TERMIN</span>
+          <h3 id="nextMeetingName">Wird berechnet ...</h3>
+
+          <div class="countdown">
+
+            <div>
+              <strong id="days">00</strong>
+              <small>TAGE</small>
+            </div>
+
+            <div>
+              <strong id="hours">00</strong>
+              <small>STUNDEN</small>
+            </div>
+
+            <div>
+              <strong id="minutes">00</strong>
+              <small>MINUTEN</small>
+            </div>
+
+            <div>
+              <strong id="seconds">00</strong>
+              <small>SEKUNDEN</small>
+            </div>
+
+          </div>
+
+          <p id="meetingNote">
+            Die Zeiten richten sich nach dem internen Dienstplan.
+          </p>
+
+        </div>
+
+        <p class="meeting-extra">
+          Beförderungen und mögliche Upranks werden im Rahmen des Weekly
+          Meetings durch die zuständige HR nach Aktivität und Leistung
+          bekanntgegeben.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ARBEITSZEUGNIS -->
+    <section class="section certificate-section" id="arbeitszeugnis">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-index">13 / PERSONALWESEN</span>
+          <h2>Arbeitszeugnis – Vorlage</h2>
+        </div>
+
+        <p>
+          Eine beispielhafte Darstellung eines möglichen Arbeitszeugnisses
+          nach entsprechender Dienstzeit.
+        </p>
+      </div>
+
+      <div class="certificate-warning">
+        KEIN AKTUELLES ARBEITSZEUGNIS – NUR EINE VORLAGE
+      </div>
+
+      <div class="certificate" id="certificate">
+
+        <div class="certificate-header">
+
+          <div>
+            <span class="certificate-overline">CITY OF LOS SANTOS</span>
+            <h3>LOS SANTOS POLICE DEPARTMENT</h3>
+            <p>PERSONALABTEILUNG · MUSTERDOKUMENT</p>
+          </div>
+
+          <img
+            src="https://gta5grand.com/forum/attachments/12335/"
+            alt="LSPD Logo"
+          >
+
+        </div>
+
+        <div class="certificate-rule"></div>
+
+        <h2>Arbeitszeugnis</h2>
+
+        <p class="certificate-intro">
+          Das Los Santos Police Department bestätigt die nachfolgend
+          aufgeführten beispielhaften Angaben zur dienstlichen Tätigkeit.
+        </p>
+
+        <div class="certificate-data">
+
+          <div>
+            <small>Name</small>
+            <strong>Isaiah Winchester</strong>
+          </div>
+
+          <div>
+            <small>Reisepassnummer</small>
+            <strong>303351</strong>
+          </div>
+
+          <div>
+            <small>Dienstzeitraum</small>
+            <strong>XX.XX.XXXX – XX.XX.XXXX</strong>
+          </div>
+
+          <div>
+            <small>Letzter Dienstgrad</small>
+            <strong>Rang 30 – Chief of Police</strong>
+          </div>
+
+          <div class="wide">
+            <small>Abteilungen</small>
+            <strong>XX · XX</strong>
+          </div>
+
+        </div>
+
+        <h4>Beurteilung</h4>
+
+        <p>
+          Isaiah Winchester zeichnete sich durch Zuverlässigkeit,
+          Verantwortungsbewusstsein und eine engagierte Mitarbeit aus.
+          Die übertragenen Aufgaben wurden stets mit Sorgfalt und einem
+          hohen Maß an Pflichtbewusstsein wahrgenommen.
+        </p>
+
+        <p>
+          Sein Verhalten gegenüber Vorgesetzten, Kollegen und Bürgern
+          war jederzeit vorbildlich. Besonders hervorzuheben sind seine
+          Teamfähigkeit, seine Kommunikationsstärke und sein strukturierter
+          Umgang mit dienstlichen Herausforderungen.
+        </p>
+
+        <div class="certificate-rating">
+          <span>GESAMTBEWERTUNG</span>
+          <strong>9 / 10</strong>
+        </div>
+
+        <h4>Absolvierte Schulungen</h4>
+
+        <div class="certificate-courses">
+          <span>✓ GA</span>
+          <span>✓ TOW</span>
+          <span>✓ BLA</span>
+          <span>✓ OK</span>
+          <span>✓ FA</span>
+          <span>✓ LTVI</span>
+          <span>✓ SPGA</span>
+          <span>✓ ESR</span>
+          <span>✓ KS</span>
+          <span>✓ FTK</span>
+          <span>✓ ZE</span>
+          <span>✓ JP</span>
+          <span>✓ EL / VHF</span>
+          <span>✓ AKS</span>
+        </div>
+
+        <div class="certificate-signature">
+
+          <div>
+            <strong>Isaiah Winchester</strong>
+            <span>Chief of Police</span>
+          </div>
+
+          <div class="signature-line"></div>
+
+        </div>
+
+        <div class="certificate-footer">
+          LOS SANTOS POLICE DEPARTMENT · PERSONNEL RECORD
+        </div>
+
+      </div>
+
+      <div class="certificate-actions">
+
+        <button class="primary-button" id="printCertificate" type="button">
+          Vorlage drucken <span>↗</span>
+        </button>
+
+        <button class="secondary-button" id="copyNotice" type="button">
+          Hinweis kopieren
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ABSCHLUSSWORTE -->
+    <section class="closing-section" id="abschluss">
+
+      <div class="closing-inner">
+
+        <span class="section-index">14 / ABSCHLUSSWORTE</span>
+
+        <div class="closing-mark">LSPD</div>
+
+        <h2>
+          Ein guter Leader steht nicht über seinen Leuten,
+          sondern an ihrer Seite.
+        </h2>
+
+        <p>
+          Ich bin überzeugt, dass eine starke Behörde durch Zusammenhalt,
+          klare Kommunikation und gegenseitigen Respekt entsteht. Mein Ziel
+          ist es, gemeinsam mit den Mitgliedern des LSPD eine zuverlässige,
+          aktive und gut organisierte Polizeibehörde aufzubauen, in der
+          jeder die Möglichkeit hat, sich einzubringen und weiterzuentwickeln.
+        </p>
+
+        <p>
+          Vielen Dank für eure Zeit und dafür, dass ihr euch mit meiner
+          Vorstellung und meinen Vorschlägen auseinandergesetzt habt.
+          Ich würde mich freuen, meine Erfahrungen und Ideen künftig
+          in die Organisation einbringen zu dürfen.
+        </p>
+
+        <strong class="closing-thanks">
+          Vielen Dank für eure Aufmerksamkeit.
+        </strong>
+
+        <div class="closing-signature">
+          ISAIAH WINCHESTER
+          <span></span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <a class="footer-brand" href="#home">
+
+      <img
+        src="https://gta5grand.com/forum/attachments/12335/"
+        alt="LSPD Logo"
+      >
+
+      <span>
+        LSPD
+        <small>LOS SANTOS POLICE DEPARTMENT</small>
+      </span>
+
+    </a>
+
+    <p>PERSONALVORSTELLUNG · ORGANISATIONSKONZEPT</p>
+
+    <span>
+      © <span id="footerYear"></span> ISAIAH WINCHESTER
+    </span>
+
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Nach oben">
+    ↑
+  </button>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
