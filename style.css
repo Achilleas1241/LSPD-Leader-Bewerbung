@@ -45,7 +45,7 @@ body::before {
   pointer-events: none;
   background:
     linear-gradient(rgba(7, 19, 33, .94), rgba(7, 19, 33, .97)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334103037579375/image.png?ex=6b215ea5&is=6b200d25&hm=3fb795c04ac2b1b50f590df8fe3e0a12e987285973d228967f3bffe49d66ff3e&") center/cover fixed;
+    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334103037579375/image.png?ex=6b1ebba5&is=6b1d6a25&hm=21147d2921d483bb6a4ab56125ed182f22439b76fd53ea908353d6a71c3438cd&") center/cover fixed;
 }
 
 a {
@@ -82,7 +82,7 @@ img {
   place-items: center;
   background:
     linear-gradient(rgba(5, 14, 25, .96), rgba(5, 14, 25, .985)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334103037579375/image.png?ex=6b215ea5&is=6b200d25&hm=3fb795c04ac2b1b50f590df8fe3e0a12e987285973d228967f3bffe49d66ff3e&") center/cover;
+    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334103037579375/image.png?ex=6b1ebba5&is=6b1d6a25&hm=21147d2921d483bb6a4ab56125ed182f22439b76fd53ea908353d6a71c3438cd&") center/cover;
   transition: opacity .65s ease, visibility .65s ease;
 }
 
@@ -1026,7 +1026,7 @@ img {
   min-height: 500px;
   background:
     linear-gradient(rgba(5,14,25,.15), rgba(5,14,25,.4)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334070015566038/image.png?ex=6b215e9e&is=6b200d1e&hm=f1b43bd459d4d87fc51bf79269bea0d6e248dea9d4512c0fcea8d0a2e845b797&")
+    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334070015566038/image.png?ex=6b1ebb9e&is=6b1d6a1e&hm=5150e332093477f7b4d5ef63688e6ca0cc63de0d3d14d5afa8d97c218bae3382&")
     center/cover no-repeat;
 }
 
@@ -1453,7 +1453,7 @@ img {
   padding: 110px 6%;
   background:
     linear-gradient(rgba(5,14,25,.94), rgba(5,14,25,.97)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334103037579375/image.png?ex=6b215ea5&is=6b200d25&hm=3fb795c04ac2b1b50f590df8fe3e0a12e987285973d228967f3bffe49d66ff3e&")
+    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334103037579375/image.png?ex=6b1ebba5&is=6b1d6a25&hm=21147d2921d483bb6a4ab56125ed182f22439b76fd53ea908353d6a71c3438cd&")
     center/cover fixed;
   border-top: 1px solid var(--line);
   text-align: center;
