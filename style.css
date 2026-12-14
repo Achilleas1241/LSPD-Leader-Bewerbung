@@ -1177,11 +1177,7 @@ img {
 }
 
 .meetings-image {
-  min-height: 620px;
-  background:
-    linear-gradient(rgba(5,14,25,.18), rgba(5,14,25,.5)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1581334083932258576/image.png?ex=6b1ebba1&is=6b1d6a21&hm=00bcd7190abbf2c03d6321ea463cfb650a6d78e7230c5492b8b752c6c5677566&")
-    center/cover no-repeat;
+  background-image: url("https://cdn.discordapp.com/attachments/844113542822887434/1581334083932258576/image.png?ex=6b215ea1&is=6b200d21&hm=15132976e553b2277984e946755a67c5025c42db1d13822a9e66fd43d5964eee&");
 }
 
 .meetings-content {
