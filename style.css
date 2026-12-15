@@ -45,7 +45,7 @@ body::before {
   pointer-events: none;
   background:
     linear-gradient(rgba(7, 19, 33, .94), rgba(7, 19, 33, .97)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1582086363526987780/HINTERGRUND.png?ex=6b21783e&is=6b2026be&hm=1dabf7d8b45ed64ffc13a6ffb893669f639fae4f42f0a1978ddbe6b1a6186b5c&") center/cover fixed;
+    url("HINTERGRUND.png") center/cover fixed;
 }
 
 a {
@@ -82,7 +82,7 @@ img {
   place-items: center;
   background:
     linear-gradient(rgba(5, 14, 25, .96), rgba(5, 14, 25, .985)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1582086363526987780/HINTERGRUND.png?ex=6b21783e&is=6b2026be&hm=1dabf7d8b45ed64ffc13a6ffb893669f639fae4f42f0a1978ddbe6b1a6186b5c&") center/cover;
+    url("HINTERGRUND.png") center/cover;
   transition: opacity .65s ease, visibility .65s ease;
 }
 
@@ -268,9 +268,7 @@ img {
   align-items: center;
   padding: 95px 9%;
   overflow: hidden;
-  background:
-    url("https://images-ext-1.discordapp.net/external/T3VKVOXZhF-hzkwdcxTOpgSyB5x7YR-_QB9gf3Q4WdE/%3Fauth%3Dexp%3D1797111000~data~NjU1NDk2OTI0LG83Y09uTDR2ZkRteWsxc3BDLHItMQ~hmac~c54edb27408313ef45a0abee7ce3937da286c5f15c198ccdd93321732bde6ccb/https/cdn.medal.tv/ugcc/screenshot/je6tvGObbHVo9DkeYnxYPA.png?format=webp&quality=lossless&width=1536&height=864")
-    center/cover no-repeat;
+  background: url("HINTERGRUND.png") center/cover no-repeat;
 }
 
 .hero-overlay {
@@ -1026,7 +1024,7 @@ img {
   min-height: 500px;
   background:
     linear-gradient(rgba(5,14,25,.15), rgba(5,14,25,.4)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1582086403590983892/DER_WEG_LSPD.png?ex=6b217848&is=6b2026c8&hm=b14354af6fbb07a1c5927176dee610952eb5e4d3355b8d929a4f8869aca54d1b&")
+    url("DER WEG LSPD.png")
     center/cover no-repeat;
 }
 
@@ -1176,7 +1174,7 @@ img {
 }
 
 .meetings-image {
-  background-image: url("https://cdn.discordapp.com/attachments/844113542822887434/1582086381096796271/MEETING.png?ex=6b217842&is=6b2026c2&hm=62d2f50861a8cd9ec294e127d9f25eee7bc0eea96825d193621d1e104c5cb9f2&");
+  background-image: url("MEETING.png");
 }
 
 .meetings-content {
@@ -1453,7 +1451,7 @@ img {
   padding: 110px 6%;
   background:
     linear-gradient(rgba(5,14,25,.94), rgba(5,14,25,.97)),
-    url("https://cdn.discordapp.com/attachments/844113542822887434/1582086363526987780/HINTERGRUND.png?ex=6b21783e&is=6b2026be&hm=1dabf7d8b45ed64ffc13a6ffb893669f639fae4f42f0a1978ddbe6b1a6186b5c&")
+    url("HINTERGRUND.png")
     center/cover fixed;
   border-top: 1px solid var(--line);
   text-align: center;
